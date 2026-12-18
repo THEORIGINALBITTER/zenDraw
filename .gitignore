@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+macos/.build/
+macos/build/
+
+# Windows
+windows/target/
