@@ -97,7 +97,7 @@ Abgewählte Bildschirme behalten ihre Zeichnungen. Ist der gewählte Bildschirm 
 - Striche, Formen und Texte sind Vektoren, keine Bitmaps; Rückgängig speichert geteilte Pfade statt Kopien.
 - Keine Hintergrunddienste, kein Tracking, keine Fremdbibliotheken.
 
-Messung am 18.12.2026 auf einem Intel-Mac mit macOS 15.8 (`footprint`, phys_footprint):
+Messung am 18.12.2026 auf einem Intel-Mac mit macOS 15.8 (`footprint`, phys_footprint) und im Windows-Build:
 
 | | Speicher |
 | --- | --- |
@@ -105,6 +105,7 @@ Messung am 18.12.2026 auf einem Intel-Mac mit macOS 15.8 (`footprint`, phys_foot
 | zenDraw, zwei Bildschirme | 25 MB |
 | zenDraw, 300 Test-Striche | 38 MB |
 | Vergleich: IPEVO Annotator, Leerlauf | 55 MB, Spitze 175 MB |
+| Windows 0.1 (GitHub-Server, kleiner virtueller Bildschirm) | 16 MB Arbeitssatz, auch mit 300 Strichen; Datei 465 KB |
 
 Selbst messen: `ZENDRAW_DEMO=300 ./build/zenDraw.app/Contents/MacOS/zenDraw` und `footprint -p <PID>`.
 Werkzeugleiste und About-Fenster als Bild ausgeben: `ZENDRAW_SNAPSHOT=<ordner> ./build/zenDraw.app/Contents/MacOS/zenDraw`.
