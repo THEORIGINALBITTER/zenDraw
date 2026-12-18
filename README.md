@@ -7,12 +7,16 @@ Eine schlanke Bildschirm-Annotations-App für den Unterricht: so leicht, dass de
   <img src="docs/werkzeugleiste.png" alt="zenDraw-Werkzeugleiste mit Reiter, Werkzeugen, Stärken und Farben" height="420">
   &nbsp;&nbsp;
   <img src="docs/about.png" alt="Fenster „Über zenDraw“" height="420">
+  &nbsp;&nbsp;
+  <img src="docs/werkzeugleiste-windows.png" alt="zenDraw-Werkzeugleiste unter Windows" height="420">
 </p>
+
+<sub>Links: macOS-Leiste und About-Fenster · rechts: Windows-Leiste</sub>
 
 | Plattform | Technik | Stand |
 | --- | --- | --- |
 | macOS 13+ | Swift + AppKit, nativ | nutzbar |
-| Windows 10/11 | Rust + Win32, nativ | in Arbeit |
+| Windows 10/11 | Rust + Win32, nativ | Version 0.1, Test auf echten PCs läuft |
 
 ## Funktionen
 
@@ -35,7 +39,32 @@ open build/zenDraw.app
 Voraussetzung: Xcode oder die Command Line Tools, macOS 13 oder neuer.
 Die App ist ad-hoc signiert; beim ersten Öffnen auf einem anderen Mac über Rechtsklick → Öffnen starten.
 
-## Bedienung
+## Windows
+
+Fertige `zenDraw.exe` (ca. 470 KB, keine Installation): im Repo unter **Actions → Windows-Build → letzter Lauf → Artifacts → zenDraw-windows** herunterladen, entpacken, starten.
+Windows SmartScreen warnt beim ersten Start, weil die Datei nicht signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.
+
+Selbst bauen (Windows mit Rust):
+
+```bash
+cd windows
+cargo build --release
+```
+
+| Aktion | Wie |
+| --- | --- |
+| Zeichnen / Zeiger umschalten | Strg+Umschalt+D (überall) oder MODUS in der Werkzeugleiste |
+| Zurück zum Zeiger | Esc |
+| Werkzeuge | P Stift, M Textmarker, L Linie, A Pfeil, R Rechteck, O Ellipse, E Radierer; Umschalt hält Linien gerade bzw. macht Quadrat und Kreis |
+| Stärke / Farbe | + / − bzw. 1–5 oder in der Leiste |
+| Rückgängig / Wiederholen | Strg+Z / Strg+Y |
+| Alles löschen | C, Strg+Umschalt+K (überall) oder Papierkorb |
+| Menü, Über, Beenden | zenDraw-Symbol im Infobereich der Taskleiste |
+
+Version 0.1 kann noch nicht: Auswahl und Verschieben, Text, Bildschirmauswahl (gezeichnet wird auf allen Monitoren), eigenes About-Fenster (vorerst ein Hinweisfenster).
+Bilder der Leiste und eine Probezeichnung erzeugt `zenDraw.exe --snapshot <ordner>`; der Build legt sie als Artifact „bilder“ ab.
+
+## Bedienung (macOS)
 
 | Aktion | Wie |
 | --- | --- |

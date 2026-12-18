@@ -39,7 +39,9 @@ jobs:
             $p = Start-Process target/release/zenDraw.exe -PassThru
             Start-Sleep 5
             $p.Refresh()
-            "Speicher mit {0} Test-Strichen: privat {1:N1} MB, Arbeitssatz {2:N1} MB" -f $n, ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB) >> $env:GITHUB_STEP_SUMMARY
+            $line = "Speicher mit {0} Test-Strichen: privat {1:N1} MB, Arbeitssatz {2:N1} MB" -f $n, ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB)
+            Write-Output $line
+            "`n$line" >> $env:GITHUB_STEP_SUMMARY
             Stop-Process $p
             Start-Sleep 1
           }
