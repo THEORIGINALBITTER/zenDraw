@@ -33,12 +33,13 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::*;
 use windows_sys::Win32::UI::Shell::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
-pub const COLORS: [[u8; 3]; 5] = [
+pub const COLORS: [[u8; 3]; 6] = [
     [0xE5, 0x48, 0x4D], // Rot
     [0x34, 0x78, 0xF6], // Blau
     [0x5C, 0xC1, 0x5A], // Grün
     [0xF5, 0xC5, 0x42], // Gelb
     [0x14, 0x14, 0x14], // Schwarz
+    [0xB0, 0x89, 0x5A], // Tabak, die zenDraw-Markenfarbe
 ];
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -263,8 +264,8 @@ impl App {
         match vk {
             VK_ESCAPE => self.set_drawing(false),
             0x43 => self.clear_all(), // C
-            0x31..=0x35 => self.set_color((vk - 0x31) as usize),
-            VK_NUMPAD1..=VK_NUMPAD5 => self.set_color((vk - VK_NUMPAD1) as usize),
+            0x31..=0x36 => self.set_color((vk - 0x31) as usize),
+            VK_NUMPAD1..=VK_NUMPAD6 => self.set_color((vk - VK_NUMPAD1) as usize),
             VK_OEM_PLUS | VK_ADD => {
                 let l = self.levels[self.tool.index()];
                 self.set_level(l + 1);

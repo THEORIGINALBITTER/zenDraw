@@ -37,7 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, CanvasDelegate, NSMenu
     private var statusItem: NSStatusItem!
 
     // Gemeinsamer Stil für alle Bildschirme
-    private let colors: [NSColor] = [.systemRed, .systemBlue, .systemGreen, .systemYellow, .black]
+    private let colors: [NSColor] = [.systemRed, .systemBlue, .systemGreen, .systemYellow, .black, Theme.accent]  // 6 = Markenfarbe Tabak
     private var colorIndex = 0
     private var tool: Tool = .pen
     private var widthLevels: [Tool: Int] = [:]

@@ -305,7 +305,7 @@ final class CanvasView: NSView, NSTextFieldDelegate {
         case "c": clear()
         case "+", "=", "]": delegate?.canvasSelectWidth(level: widthLevel + 1)
         case "-", "[": delegate?.canvasSelectWidth(level: widthLevel - 1)
-        case "1", "2", "3", "4", "5": delegate?.canvasSelectColor(index: Int(key)! - 1)
+        case "1", "2", "3", "4", "5", "6": delegate?.canvasSelectColor(index: Int(key)! - 1)
         default: super.keyDown(with: event)
         }
     }

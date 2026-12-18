@@ -73,7 +73,7 @@ final class AboutWindowController: NSObject, NSWindowDelegate {
             ("⌥⌘D", "Zeichnen / Zeiger"), ("Esc", "zurück zum Zeiger"),
             ("V P M", "Auswahl · Stift · Marker"), ("L A R O", "Linie · Pfeil · Rechteck · Ellipse"),
             ("T E", "Text · Radierer"), ("+ −", "Stärke"),
-            ("1–5", "Farbe"), ("⌘Z ⇧⌘Z", "Rückgängig · Wiederholen"),
+            ("1–6", "Farbe · 6 = Tabak"), ("⌘Z ⇧⌘Z", "Rückgängig · Wiederholen"),
             ("C  ⌥⌘K", "alles löschen"),
         ]
         let rows: [[NSView]] = keys.map { k, v in

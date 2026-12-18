@@ -24,7 +24,7 @@ Eine schlanke Bildschirm-Annotations-App für den Unterricht: so leicht, dass de
 - Zeichnen und Zeiger umschalten, ohne die App zu wechseln (⌥⌘D)
 - Stift, Textmarker, Linie, Pfeil, Rechteck, Ellipse, Text, Radierer
 - Elemente auswählen, verschieben und löschen
-- Vier Stärken, fünf Farben, Rückgängig und Wiederholen für alles
+- Vier Stärken, sechs Farben (mit Tabak, der Markenfarbe), Rückgängig und Wiederholen für alles
 - Mehrere Bildschirme: alle gleichzeitig oder einen gewählten
 - Werkzeugleiste mit Reiter zum Ein- und Ausklappen
 
@@ -56,7 +56,7 @@ cargo build --release
 | Zeichnen / Zeiger umschalten | Strg+Umschalt+D (überall) oder MODUS in der Werkzeugleiste |
 | Zurück zum Zeiger | Esc |
 | Werkzeuge | P Stift, M Textmarker, L Linie, A Pfeil, R Rechteck, O Ellipse, E Radierer; Umschalt hält Linien gerade bzw. macht Quadrat und Kreis |
-| Stärke / Farbe | + / − bzw. 1–5 oder in der Leiste |
+| Stärke / Farbe | + / − bzw. 1–6 oder in der Leiste (6 = Tabak) |
 | Rückgängig / Wiederholen | Strg+Z / Strg+Y |
 | Alles löschen | C, Strg+Umschalt+K (überall) oder Papierkorb |
 | Menü, Über, Beenden | zenDraw-Symbol im Infobereich der Taskleiste |
@@ -77,7 +77,7 @@ Bilder der Leiste und eine Probezeichnung erzeugt `zenDraw.exe --snapshot <ordne
 | Text | T, klicken, tippen, Enter übernimmt, Esc verwirft |
 | Radierer | E, löscht ganze Striche, Formen oder Texte unter dem Zeiger |
 | Stärke | + / − oder die vier Größenpunkte; bei Text die Schriftgröße, beim Radierer die Größe |
-| Farbe | 1–5 oder Farbpunkte |
+| Farbe | 1–6 oder Farbpunkte; 6 ist Tabak, die zenDraw-Markenfarbe |
 | Rückgängig / Wiederholen | ⌘Z / ⇧⌘Z (gilt auch für Radieren und Löschen) |
 | Alles löschen | C, ⌥⌘K (überall) oder Papierkorb |
 | Bildschirm wählen | Bildschirm-Knopf oben rechts in der Werkzeugleiste oder Menüleiste → Bildschirm |
