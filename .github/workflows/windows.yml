@@ -1,0 +1,57 @@
+name: Windows-Build
+
+on:
+  push:
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bauen
+        run: cargo build --release --locked
+
+      - name: Größe
+        run: |
+          $kb = (Get-Item target/release/zenDraw.exe).Length / 1KB
+          "### zenDraw für Windows`n`nzenDraw.exe: {0:N0} KB" -f $kb >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Werkzeugleiste als Bild
+        continue-on-error: true
+        run: |
+          Start-Process target/release/zenDraw.exe -ArgumentList "--snapshot", "snapshots" -Wait
+          Get-ChildItem snapshots
+
+      - name: Speicher messen
+        continue-on-error: true
+        run: |
+          foreach ($n in 0, 300) {
+            $env:ZENDRAW_DEMO = "$n"
+            $p = Start-Process target/release/zenDraw.exe -PassThru
+            Start-Sleep 5
+            $p.Refresh()
+            "Speicher mit {0} Test-Strichen: privat {1:N1} MB, Arbeitssatz {2:N1} MB" -f $n, ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB) >> $env:GITHUB_STEP_SUMMARY
+            Stop-Process $p
+            Start-Sleep 1
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zenDraw-windows
+          path: windows/target/release/zenDraw.exe
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder
+          path: windows/snapshots/
+          if-no-files-found: ignore
